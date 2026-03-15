@@ -1,2 +1,2 @@
 # arogya-sutra
-Sisters repo
+Medical repo
