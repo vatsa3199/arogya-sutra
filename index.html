@@ -10,7 +10,6 @@
     --green-deep: #1a3a1f;
     --green-mid: #2d5a35;
     --green-light: #4a8c55;
-    --lime: #a8c e4a;
     --lime: #8fb84a;
     --cream: #f5f0e8;
     --gold: #c9a84c;
@@ -309,6 +308,39 @@
   .why-item h4 { font-size: 0.95rem; color: var(--green-deep); font-weight: 700; margin-bottom: 8px; }
   .why-item p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.6; }
 
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--cream); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+  .testimonial-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 28px;
+    border: 1px solid rgba(26,58,31,0.07);
+    position: relative;
+  }
+  .quote-mark {
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 8px;
+  }
+  .testimonial-card p { color: var(--text-mid); font-size: 0.95rem; line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-light), var(--lime));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 0.9rem;
+  }
+  .author-name { font-weight: 700; color: var(--green-deep); font-size: 0.9rem; }
+  .author-loc { font-size: 0.78rem; color: #999; }
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 6px; }
+
   /* ── BOOKING ── */
   #booking {
     background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
@@ -421,7 +453,7 @@
   /* SUCCESS MESSAGE */
   .success-msg {
     display: none;
-    background: rgba(168, 200, 74, 0.15);
+    background: rgba(143, 184, 74, 0.15);
     border: 1px solid var(--lime);
     border-radius: 12px;
     padding: 20px;
@@ -431,6 +463,13 @@
   }
   .success-msg .tick { font-size: 2rem; margin-bottom: 8px; }
   .success-msg p { font-size: 0.9rem; line-height: 1.6; color: rgba(255,255,255,0.85); }
+  .success-pay {
+    display: inline-block;
+    text-decoration: none;
+    width: auto;
+    padding: 12px 28px;
+    margin-top: 14px;
+  }
 
   /* ── PAYMENT ── */
   #payment { background: #fff; }
@@ -460,6 +499,14 @@
     font-size: 1.4rem;
     font-weight: 700;
     font-family: 'Playfair Display', serif;
+    margin-bottom: 8px;
+  }
+  .fee-label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-mid);
     margin-bottom: 28px;
   }
   .pay-btn {
@@ -476,39 +523,6 @@
   }
   .pay-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,137,123,0.5); }
   .pay-note { margin-top: 20px; font-size: 0.8rem; color: #999; }
-
-  /* ── TESTIMONIALS ── */
-  #testimonials { background: var(--cream); }
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 28px;
-  }
-  .testimonial-card {
-    background: #fff;
-    border-radius: 16px;
-    padding: 32px 28px;
-    border: 1px solid rgba(26,58,31,0.07);
-    position: relative;
-  }
-  .quote-mark {
-    font-size: 3rem;
-    line-height: 1;
-    color: var(--gold);
-    font-family: 'Playfair Display', serif;
-    margin-bottom: 8px;
-  }
-  .testimonial-card p { color: var(--text-mid); font-size: 0.95rem; line-height: 1.7; font-style: italic; margin-bottom: 20px; }
-  .testimonial-author { display: flex; align-items: center; gap: 12px; }
-  .author-avatar {
-    width: 42px; height: 42px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--green-light), var(--lime));
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-weight: 700; font-size: 0.9rem;
-  }
-  .author-name { font-weight: 700; color: var(--green-deep); font-size: 0.9rem; }
-  .author-loc { font-size: 0.78rem; color: #999; }
-  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 6px; }
 
   /* ── CONTACT ── */
   #contact { background: var(--green-deep); color: #fff; }
@@ -603,6 +617,7 @@
   </a>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Stories</a></li>
     <li><a href="#booking">Book</a></li>
     <li><a href="#payment">Pay</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -717,6 +732,53 @@
   </div>
 </section>
 
+<!-- TESTIMONIALS (moved up — social proof before the booking ask) -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-label">Patient Stories</div>
+    <h2 class="section-title">Healing Journeys</h2>
+    <p class="section-sub">Real experiences from patients who chose the natural path to wellness.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p>After years of medication for thyroid issues, Dr. Vishaka's diet and yoga program helped me reduce my levels naturally. I feel more energetic than ever.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">P</div>
+          <div>
+            <div class="author-name">Priya M.</div>
+            <div class="author-loc">Thyroid Management Patient</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p>The detox program completely transformed my digestion and skin. The approach is very personalised and Dr. Vishaka explains everything so clearly.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <div class="author-name">Rahul S.</div>
+            <div class="author-loc">Detox & Weight Management</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p>I came for stress management and left with a completely new lifestyle. The meditation and breathing techniques have changed my daily routine for the better.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <div class="author-name">Anita K.</div>
+            <div class="author-loc">Stress Management Patient</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- BOOKING -->
 <section id="booking">
   <div class="container">
@@ -733,11 +795,11 @@
           </li>
           <li>
             <div class="step-num">2</div>
-            <div>We will call you on your number to confirm the appointment slot within 24 hours.</div>
+            <div>Tap “Request Appointment” — your details open in WhatsApp. Send the message so it reaches Dr. Vishaka directly.</div>
           </li>
           <li>
             <div class="step-num">3</div>
-            <div>Pay the consultation fee via UPI before your appointment to secure your slot.</div>
+            <div>We confirm your slot within 24 hours, then you pay the consultation fee via UPI to secure it.</div>
           </li>
           <li>
             <div class="step-num">4</div>
@@ -790,7 +852,8 @@
         <p class="form-note">🔒 Your information is kept strictly confidential and never shared.</p>
         <div class="success-msg" id="success-msg">
           <div class="tick">✅</div>
-          <p><strong>Booking request received!</strong><br/>Dr. Vishaka's team will call you within 24 hours to confirm your slot. Thank you for choosing Arogya Sutra.</p>
+          <p><strong>Booking request sent!</strong><br/>We'll confirm your slot within 24 hours. To secure your appointment, you can pay the consultation fee now.</p>
+          <a href="#payment" class="btn-submit success-pay">Proceed to Payment →</a>
         </div>
       </div>
     </div>
@@ -807,60 +870,14 @@
       <div class="upi-icon">💳</div>
       <h3>UPI Payment</h3>
       <p>Once your appointment is confirmed, use the button below to pay the consultation fee securely via any UPI app — PhonePe, GPay, Paytm, or your bank app.</p>
-      <div class="fee-tag">₹ Consultation Fee</div>
+      <!-- TODO: set your real fee here AND in the am=... value of the UPI link below so they always match -->
+      <div class="fee-tag">₹500</div>
+      <span class="fee-label">Consultation Fee</span>
       <br/>
-      <!-- Replace YOUR-UPI-ID with your actual UPI ID e.g. vishaka@upi -->
-      <a href="upi://pay?pa=YOUR-UPI-ID&pn=ArogyaSutra&cu=INR&am=500&tn=ConsultationFee" class="pay-btn">
+      <a href="upi://pay?pa=vishpom@oksbi&pn=ArogyaSutra&cu=INR&am=500&tn=ConsultationFee" class="pay-btn">
         <span>Pay via UPI</span> <span>→</span>
       </a>
       <p class="pay-note">Works on mobile with any UPI app. Share your UTR / transaction ID with us on WhatsApp after payment.<br/>📱 WhatsApp: <a href="https://wa.me/917758026980" style="color:var(--green-light)">7758026980</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="container">
-    <div class="section-label">Patient Stories</div>
-    <h2 class="section-title">Healing Journeys</h2>
-    <p class="section-sub">Real experiences from patients who chose the natural path to wellness.</p>
-    <div class="testimonials-grid">
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <div class="quote-mark">"</div>
-        <p>After years of medication for thyroid issues, Dr. Vishaka's diet and yoga program helped me reduce my levels naturally. I feel more energetic than ever.</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">P</div>
-          <div>
-            <div class="author-name">Priya M.</div>
-            <div class="author-loc">Thyroid Management Patient</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <div class="quote-mark">"</div>
-        <p>The detox program completely transformed my digestion and skin. The approach is very personalised and Dr. Vishaka explains everything so clearly.</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">R</div>
-          <div>
-            <div class="author-name">Rahul S.</div>
-            <div class="author-loc">Detox & Weight Management</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <div class="quote-mark">"</div>
-        <p>I came for stress management and left with a completely new lifestyle. The meditation and breathing techniques have changed my daily routine for the better.</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">A</div>
-          <div>
-            <div class="author-name">Anita K.</div>
-            <div class="author-loc">Stress Management Patient</div>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -925,8 +942,7 @@
       alert('Please enter a valid 10-digit phone number.'); return;
     }
 
-    // In production: send data to your backend or Google Forms
-    // For now, show success message and open WhatsApp with details
+    // No backend — the booking reaches the clinic via the WhatsApp message below.
     const service = document.getElementById('f-service').value || 'General Consultation';
     const date    = document.getElementById('f-date').value || 'To be confirmed';
     const concern = document.getElementById('f-concern').value.trim() || 'Not specified';
@@ -935,11 +951,15 @@
       `Hello Dr. Vishaka! 🙏\n\nNew Appointment Request:\nName: ${name}\nPhone: ${phone}\nService: ${service}\nPreferred Date: ${date}\nConcern: ${concern}`
     );
 
-    document.getElementById('success-msg').style.display = 'block';
-    document.querySelector('.btn-submit').disabled = true;
-    document.querySelector('.btn-submit').textContent = '✓ Request Sent!';
+    // Show success state and reveal the next step (payment)
+    const success = document.getElementById('success-msg');
+    success.style.display = 'block';
+    const btn = document.querySelector('.btn-submit');
+    btn.disabled = true;
+    btn.textContent = '✓ Request Sent!';
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-    // Open WhatsApp with pre-filled message after short delay
+    // Open WhatsApp with the pre-filled message so the request actually reaches the clinic
     setTimeout(() => {
       window.open(`https://wa.me/917758026980?text=${msg}`, '_blank');
     }, 800);
