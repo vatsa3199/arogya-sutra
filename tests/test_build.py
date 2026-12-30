@@ -152,6 +152,10 @@ class PageTest(unittest.TestCase):
 
 
 class SearchTest(unittest.TestCase):
+    def test_search_console_stays_verified(self):
+        # Google re-checks this tag; removing it loses Search Console access.
+        self.assertIn('name="google-site-verification"', build_page())
+
     def test_crawler_files_are_up_to_date(self):
         for name, text in build_files().items():
             committed = (ROOT / name).read_text(encoding="utf-8")
