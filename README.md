@@ -4,11 +4,11 @@ Website for Arogya Sutra, Nature Cure & Yoga Clinic (arogya-sutra.in).
 
 ## Editing
 
-`index.html` is generated. Do not edit it by hand.
+`index.html`, `robots.txt` and `sitemap.xml` are generated. Do not edit them by hand.
 
 | To change | Edit |
 | --- | --- |
-| Services, stories, fee, phone, UPI ID, clinic hours, menu | `src/arogya/content.py` |
+| Services, stories, fee, phone, UPI ID, clinic hours, menu, city shown in search | `src/arogya/content.py` |
 | A section's layout and wording | `templates/sections/`, one file each |
 | Section order | `SECTIONS` in `src/arogya/render.py`, and `NAVIGATION` to match |
 | Link preview image | `assets/img/share.jpg` (1200×630; redo it if the name or logo changes) |

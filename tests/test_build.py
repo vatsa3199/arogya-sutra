@@ -4,6 +4,7 @@ import json
 import re
 import sys
 import unittest
+from dataclasses import replace
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -11,8 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from arogya import content  # noqa: E402
-from arogya.build import build_page  # noqa: E402
-from arogya.render import Markup, fill_string, portrait  # noqa: E402
+from arogya.build import build_files, build_page  # noqa: E402
+from arogya.render import (  # noqa: E402
+    Markup, description, fill_string, page_title, portrait, search_data,
+)
 
 
 DATA_BLOCK = "application/ld+json"
@@ -146,6 +149,41 @@ class PageTest(unittest.TestCase):
         )
         path = image.removeprefix(content.CLINIC.site_url)
         self.assertTrue((ROOT / path).is_file(), path)
+
+
+class SearchTest(unittest.TestCase):
+    def test_crawler_files_are_up_to_date(self):
+        for name, text in build_files().items():
+            committed = (ROOT / name).read_text(encoding="utf-8")
+            self.assertEqual(committed, text, "run: python3 build.py")
+
+    def test_crawlers_are_pointed_at_the_sitemap(self):
+        files = build_files()
+        url = content.CLINIC.site_url
+        self.assertIn(f"Sitemap: {url}sitemap.xml", files["robots.txt"])
+        self.assertIn(f"<loc>{url}</loc>", files["sitemap.xml"])
+
+    def test_title_and_description_fit_search_results(self):
+        clinic = replace(content.CLINIC, city="Bengaluru")
+        self.assertIn("Naturopathy", page_title(clinic))
+        self.assertLessEqual(len(page_title(clinic)), 60)
+        self.assertLessEqual(len(description(clinic)), 160)
+
+    def test_online_consultations_lead(self):
+        clinic = content.CLINIC
+        self.assertTrue(page_title(clinic).startswith("Online"))
+        self.assertTrue(description(clinic).startswith("Online"))
+        self.assertIn('"areaServed"', search_data(clinic, ()))
+        self.assertIn("Bengaluru, India", build_page())
+
+    def test_city_is_used_only_when_set(self):
+        without = replace(content.CLINIC, city="")
+        self.assertNotIn(",", page_title(without))
+        self.assertNotIn("addressLocality", search_data(without, ()))
+        with_city = replace(content.CLINIC, city="Testville")
+        for text in (page_title(with_city), description(with_city),
+                     search_data(with_city, ())):
+            self.assertIn("Testville", text)
 
 
 class EscapingTest(unittest.TestCase):

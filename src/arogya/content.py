@@ -27,6 +27,7 @@ class Clinic:
     doctor_photo: str
     site_url: str
     hours: Hours
+    city: str = ""  # e.g. "Pune": adds the place to search results
 
 
 @dataclass(frozen=True)
@@ -75,6 +76,7 @@ CLINIC = Clinic(
     doctor_photo="assets/img/doctor.jpg",
     site_url="https://arogya-sutra.in/",
     hours=Hours(first_day=1, last_day=6, opens="09:00", closes="18:00"),
+    city="Bengaluru",
 )
 
 # Keep the same order as the sections on the page.
@@ -167,7 +169,7 @@ STEPS = (
     ),
     Point(
         'Begin your healing',
-        'Meet Dr. Vishaka at the clinic or by video call.',
+        'Meet Dr. Vishaka by video call or at the clinic.',
     ),
 )
 

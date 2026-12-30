@@ -38,7 +38,8 @@ def fill_string(source, **values):
 
 def fill(template, **values):
     """Fill the named file from the templates folder."""
-    path = TEMPLATES / f"{template}.html"
+    name = template if "." in template else f"{template}.html"
+    path = TEMPLATES / name
     return fill_string(path.read_text(encoding="utf-8"), **values)
 
 
@@ -107,7 +108,23 @@ def clock(value):
     return f"{hour % 12 or 12}{minutes} {suffix}"
 
 
-def search_data(clinic):
+def page_title(clinic):
+    """Headline shown in search results and browser tabs."""
+    place = f", {clinic.city}" if clinic.city else ""
+    return f"Online Naturopathy & Yoga{place} – {clinic.name}"
+
+
+def description(clinic):
+    """Summary shown under the title in search results."""
+    place = f", {clinic.city}" if clinic.city else ""
+    return (
+        "Online naturopathy and yoga consultations with "
+        f"{clinic.doctor}{place}. Clinic visits too. "
+        f"Book on WhatsApp, fee \u20b9{clinic.fee_inr}."
+    )
+
+
+def search_data(clinic, services):
     """Describe the clinic for search engines (schema.org JSON-LD)."""
     hours = clinic.hours
     data = {
@@ -130,6 +147,13 @@ def search_data(clinic):
             "closes": hours.closes,
         },
     }
+    if clinic.city:
+        data["address"]["addressLocality"] = clinic.city
+    data["areaServed"] = {"@type": "Country", "name": "India"}
+    data["availableService"] = [
+        {"@type": "MedicalTherapy", "name": service.name}
+        for service in services
+    ]
     # "<" is escaped so no value can close the surrounding script element.
     return Markup(json.dumps(data).replace("<", "\\u003c"))
 
@@ -165,7 +189,13 @@ def page_values(content):
             str(day) for day in range(7) if day not in open_days
         ),
         site_url=clinic.site_url,
-        search_data=search_data(clinic),
+        search_data=search_data(clinic, content.SERVICES),
+        page_title=page_title(clinic),
+        description=description(clinic),
+        location=", ".join(filter(None, (clinic.city, "India"))),
+        in_person=(
+            f"in person in {clinic.city}" if clinic.city else "at the clinic"
+        ),
     )
 
 
