@@ -188,7 +188,7 @@ class SearchTest(unittest.TestCase):
         footer = build_page().split("<footer", 1)[1]
         self.assertIn("(ArogyaSutra)", footer)
 
-    def test_clinic_and_doctor_instagram_are_both_linked(self):
+    def test_footer_links_only_the_clinic_instagram(self):
         urls = [
             "https://www.instagram.com/aroghya_sutra",
             "https://www.instagram.com/drvishakarao",
@@ -196,8 +196,8 @@ class SearchTest(unittest.TestCase):
         data = json.loads(search_data(content.CLINIC, ()))
         self.assertEqual(data["sameAs"], urls)
         footer = build_page().split("<footer", 1)[1]
-        for url in urls:
-            self.assertIn(f'href="{url}"', footer)
+        self.assertIn(f'href="{urls[0]}"', footer)
+        self.assertNotIn(urls[1], footer)
 
     def test_city_is_used_only_when_set(self):
         without = replace(content.CLINIC, city="")
