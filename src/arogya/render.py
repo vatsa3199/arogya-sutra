@@ -124,6 +124,11 @@ def description(clinic):
     )
 
 
+def one_word_name(clinic):
+    """The name as people often type it, without spaces."""
+    return clinic.name.replace(" ", "")
+
+
 def search_data(clinic, services):
     """Describe the clinic for search engines (schema.org JSON-LD)."""
     hours = clinic.hours
@@ -131,13 +136,17 @@ def search_data(clinic, services):
         "@context": "https://schema.org",
         "@type": "MedicalClinic",
         "name": f"{clinic.name} – {clinic.tagline}",
+        "alternateName": [clinic.name, one_word_name(clinic)],
         "url": clinic.site_url,
         "image": clinic.site_url + "assets/img/share.jpg",
         "telephone": f"+{clinic.whatsapp}",
         "priceRange": f"\u20b9{clinic.fee_inr}",
         "address": {"@type": "PostalAddress", "addressCountry": "IN"},
         "employee": {"@type": "Person", "name": clinic.doctor},
-        "sameAs": [f"https://www.instagram.com/{clinic.instagram}"],
+        "sameAs": [
+            f"https://www.instagram.com/{handle}"
+            for handle in (clinic.clinic_instagram, clinic.instagram)
+        ],
         "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": list(
@@ -166,12 +175,14 @@ def page_values(content):
     open_days = range(hours.first_day, hours.last_day + 1)
     return dict(
         clinic_name=clinic.name,
+        one_word_name=one_word_name(clinic),
         tagline=clinic.tagline,
         doctor=clinic.doctor,
         portrait=portrait(ROOT / clinic.doctor_photo, clinic.doctor),
         phone=clinic.phone,
         whatsapp=clinic.whatsapp,
         instagram=clinic.instagram,
+        clinic_instagram=clinic.clinic_instagram,
         fee=clinic.fee_inr,
         upi_id=clinic.upi_id,
         upi_link=upi_link(clinic),

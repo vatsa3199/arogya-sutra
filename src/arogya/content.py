@@ -20,7 +20,8 @@ class Clinic:
     doctor: str
     phone: str
     whatsapp: str
-    instagram: str
+    instagram: str  # the doctor's account
+    clinic_instagram: str
     upi_id: str
     upi_name: str
     fee_inr: int
@@ -70,6 +71,7 @@ CLINIC = Clinic(
     phone="7758026980",
     whatsapp="917758026980",
     instagram="drvishakarao",
+    clinic_instagram="aroghya_sutra",
     upi_id="vishpom@oksbi",
     upi_name="ArogyaSutra",
     fee_inr=500,

@@ -180,6 +180,25 @@ class SearchTest(unittest.TestCase):
         self.assertIn('"areaServed"', search_data(clinic, ()))
         self.assertIn("Bengaluru, India", build_page())
 
+    def test_one_word_spelling_of_the_name_is_searchable(self):
+        data = json.loads(search_data(content.CLINIC, ()))
+        self.assertEqual(
+            data["alternateName"], ["Arogya Sutra", "ArogyaSutra"]
+        )
+        footer = build_page().split("<footer", 1)[1]
+        self.assertIn("(ArogyaSutra)", footer)
+
+    def test_clinic_and_doctor_instagram_are_both_linked(self):
+        urls = [
+            "https://www.instagram.com/aroghya_sutra",
+            "https://www.instagram.com/drvishakarao",
+        ]
+        data = json.loads(search_data(content.CLINIC, ()))
+        self.assertEqual(data["sameAs"], urls)
+        footer = build_page().split("<footer", 1)[1]
+        for url in urls:
+            self.assertIn(f'href="{url}"', footer)
+
     def test_city_is_used_only_when_set(self):
         without = replace(content.CLINIC, city="")
         self.assertNotIn(",", page_title(without))
