@@ -1,0 +1,66 @@
+<section id="booking" class="section section-light">
+  <div class="wrap booking">
+    <div class="booking-intro">
+      <h2>Book your consultation</h2>
+      <p class="lead">Fill in your details and send them to us on WhatsApp. The consultation fee is &#8377;$fee, paid after we confirm.</p>
+    </div>
+    <div class="panel">
+      <noscript><p>The form needs JavaScript. You can <a href="https://wa.me/$whatsapp">message us on WhatsApp</a> instead.</p></noscript>
+      <form id="booking-form" method="post" novalidate data-whatsapp="$whatsapp" data-closed-days="$closed_days">
+        <div class="row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error">
+            <p class="error" id="name-error"></p>
+          </div>
+          <div class="field field-small">
+            <label for="age">Age (optional)</label>
+            <input id="age" name="age" inputmode="numeric" maxlength="3" aria-describedby="age-error">
+            <p class="error" id="age-error"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="phone">Mobile number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="16" required aria-describedby="phone-error">
+          <p class="error" id="phone-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email (optional)</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="email-error">
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service">
+              <option value="">General consultation</option>
+              $service_options
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Preferred date</label>
+            <input id="date" name="date" type="date" aria-describedby="date-error">
+            <p class="error" id="date-error"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="concern">Health concern (optional)</label>
+          <textarea id="concern" name="concern" rows="3" maxlength="600"></textarea>
+        </div>
+        <button class="btn btn-gold btn-block" type="submit">Review my request</button>
+      </form>
+      <div id="booking-ready" class="ready" hidden tabindex="-1">
+        <h3>Your message is ready</h3>
+        <p>It reaches us only after you press send in WhatsApp.</p>
+        <pre id="booking-preview"></pre>
+        <a id="booking-send" class="btn btn-gold btn-block" target="_blank" rel="noopener noreferrer" href="https://wa.me/$whatsapp">Open WhatsApp</a>
+        <button id="booking-edit" class="btn btn-ghost btn-block" type="button">Edit details</button>
+      </div>
+    </div>
+    <div class="booking-after">
+      <h3>What happens next</h3>
+      <ol class="steps">$steps</ol>
+      <p class="privacy">This website stores nothing you type. Your details go only into the WhatsApp message that you choose to send.</p>
+    </div>
+  </div>
+</section>
